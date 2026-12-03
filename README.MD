@@ -4,7 +4,7 @@
 [![Coverage Status](https://coveralls.io/repos/github/rgoulter/buffer-ribbon.el/badge.svg?branch=master)](https://coveralls.io/github/rgoulter/buffer-ribbon.el?branch=master)
 
 As inspired by A. Henley's dissertation
-[Human Centric tools for Navigating Code](http://web.eecs.utk.edu/~azh/pubs/Henley2018bDissertation.pdf).  
+[Human Centric tools for Navigating Code](https://digitalcommons.memphis.edu/etd/1943/).  
 See also: [short video demonstrating Patchworks Code
 Editor](https://www.youtube.com/watch?v=GwcxDZT3pXE).
 
@@ -120,7 +120,7 @@ e.g. using [abo-abo/hydra](https://github.com/abo-abo/hydra):
 
 My understanding of section 3.6.4 of [Human Centric tools for
 Navigating
-Code](http://web.eecs.utk.edu/~azh/pubs/Henley2018bDissertation.pdf),
+Code](https://digitalcommons.memphis.edu/etd/1943/),
 which outlines guiding principles for navigation efficiency:
 
 - Juxtaposition Principle: If the working set of code is on
