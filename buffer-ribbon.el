@@ -298,8 +298,8 @@ Note: the windows are not updated."
   (if (buffer-ribbon/patch-grid-p patch-grid)
       (setcdr patch-grid
               (cons (cadr patch-grid)
-                    (caddr patch-grid)
-                    (list new-windows)))
+                    (list (caddr patch-grid)
+                          new-windows)))
     (signal
      'wrong-type-argument
      (list #'buffer-ribbon/patch-grid-p patch-grid))))
