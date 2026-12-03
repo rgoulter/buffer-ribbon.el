@@ -194,6 +194,20 @@ zoomed in should have no effect."
           (should (equal old-buffer-ribbon-buffers
                          actual-buffer-ribbon-buffers)))))))
 
+(ert-deftest buffer-ribbon/test-set-patch-grid-windows ()
+  "Test that the windows setter replaces only the windows."
+  ;; ASSEMBLE: a patch-grid as a plain list, without touching live windows.
+  (let* ((ribbon (buffer-ribbon/make-buffer-ribbon))
+         (patch-grid (list 'patch-grid ribbon 0 (list 'w1 'w2))))
+    ;; ACT
+    (buffer-ribbon/set-patch-grid-windows patch-grid (list 'w3))
+    ;; ASSERT
+    (should (equal (list 'w3)
+                   (buffer-ribbon/patch-grid-windows patch-grid)))
+    (should (eq ribbon
+                (buffer-ribbon/patch-grid-buffer-ribbon patch-grid)))
+    (should (= 0 (buffer-ribbon/patch-grid-column patch-grid)))))
+
 (provide 'buffer-ribbon-tests)
 
 ;;; buffer-ribbon-test.el ends here
