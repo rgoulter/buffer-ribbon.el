@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        emacs-version:
+          - 29.4
+          - 30.2
+          - 31.1
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: purcell/setup-emacs@master
+        with:
+          version: ${{ matrix.emacs-version }}
+
+      - name: Install dash
+        run: |
+          emacs -batch --eval "(progn (require 'package) (add-to-list 'package-archives '(\"melpa\" . \"https://melpa.org/packages/\") t) (package-initialize) (package-refresh-contents) (package-install 'dash))"
+
+      - name: Run tests
+        run: |
+          emacs -batch \
+            -l ert \
+            --eval "(progn (require 'package) (package-initialize))" \
+            -l buffer-ribbon.el \
+            -l test/test-helper.el \
+            -l test/buffer-ribbon-test.el \
+            -f ert-run-tests-batch-and-exit
+
+      - name: Byte-compile
+        run: |
+          emacs -batch \
+            --eval "(progn (require 'package) (package-initialize))" \
+            -f batch-byte-compile buffer-ribbon.el

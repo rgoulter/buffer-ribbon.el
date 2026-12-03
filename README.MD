@@ -1,7 +1,6 @@
 *buffer-ribbon.el*: Emacs support for buffer ribbons and patch grids.
 
-[![Build Status](https://travis-ci.com/rgoulter/buffer-ribbon.el.svg?branch=master)](https://travis-ci.com/rgoulter/buffer-ribbon.el)
-[![Coverage Status](https://coveralls.io/repos/github/rgoulter/buffer-ribbon.el/badge.svg?branch=master)](https://coveralls.io/github/rgoulter/buffer-ribbon.el?branch=master)
+[![CI](https://github.com/rgoulter/buffer-ribbon.el/actions/workflows/ci.yml/badge.svg)](https://github.com/rgoulter/buffer-ribbon.el/actions/workflows/ci.yml)
 
 As inspired by A. Henley's dissertation
 [Human Centric tools for Navigating Code](https://digitalcommons.memphis.edu/etd/1943/).  
