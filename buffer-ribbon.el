@@ -15,7 +15,6 @@
 
 ;;; Code:
 
-(require 'cl)  ; for cddr, caddr, etc.
 (require 'dash)
 
 ;;;; window grid methods
@@ -26,7 +25,7 @@
 W and H are used as recursive arguments for the width
 and height of the split windows.
 
-This splits windows in such a way that 'other-window' cycles
+This splits windows in such a way that `other-window' cycles
 through top-to-bottom, left-to-right."
   (let ((window (or window (selected-window)))
         (w (or w (1+ (/ (window-width window) m))))
@@ -56,7 +55,7 @@ through top-to-bottom, left-to-right."
   "Split the WINDOW into a 3x2 grid.
 
 The selected window is used if WINDOW is nil.
-This splits the grid so that 'other-window' cycles through
+This splits the grid so that `other-window' cycles through
 each column, left to right."
   (interactive)
   (buffer-ribbon/split-window-mxn window 3 2))
@@ -69,7 +68,7 @@ each column, left to right."
   "Construct a new buffer-ribbon.
 
 BUFFERS (optional) is the initial list of buffers.
-Defaults to a list of 6 'buffer-ribbon/empty-buffer'.
+Defaults to a list of 6 `buffer-ribbon/empty-buffer'.
 COLUMN-HEIGHT (option) defaults to 2."
   (list 'buffer-ribbon
         (or buffers
@@ -113,7 +112,7 @@ RIBBON defaults to the current patch grid's ribbon when nil."
      (list #'buffer-ribbon/buffer-ribbon-p ribbon))))
 
 (defun buffer-ribbon/current-buffer-ribbon ()
-  "The 'current' buffer-ribbon.
+  "The `current' buffer-ribbon.
 
 This is a convenience method for looking up the buffer-ribbon
 associated with the current patch-grid which owns
@@ -133,7 +132,7 @@ in the patch grid is cleared."
     empty))
 
 (defun buffer-ribbon/empty-buffers (n)
-  "Return a list of N buffers created by 'buffer-ribbon/empty-buffer'."
+  "Return a list of N buffers created by `buffer-ribbon/empty-buffer'."
   (mapcar (lambda (_) (buffer-ribbon/empty-buffer))
           (number-sequence 1 n)))
 
@@ -192,9 +191,9 @@ their position accordingly."
 ;;;; patch grid methods
 
 (defvar buffer-ribbon/global-patch-grid-hash (make-hash-table)
-  "The hash table with the hash table of patch grids, keyed by name.
+  "Hash table of patch grids, keyed by name.
 
-Use 'buffer-ribbon/current-patch-grid' function instead of accessing this directly.")
+Use `buffer-ribbon/current-patch-grid' instead of accessing this directly.")
 
 (defun buffer-ribbon/set-patch-grid-window-parameters (window patch-grid-position)
   "Set the window parameters of WINDOW, i.e. PATCH-GRID-POSITION."
@@ -220,7 +219,7 @@ Use 'buffer-ribbon/current-patch-grid' function instead of accessing this direct
 (defun buffer-ribbon/make-patch-grid (buffer-ribbon windows)
   "Construct a new patch-grid with the given BUFFER-RIBBON and WINDOWS.
 
-WINDOWS are updated with 'buffer-ribbon/set-patch-grid-window-parameters'."
+WINDOWS are updated with `buffer-ribbon/set-patch-grid-window-parameters'."
   (let ((patch-grid (list 'patch-grid
                           buffer-ribbon
                           0
@@ -310,7 +309,7 @@ Note: the windows are not updated."
   "Get the patch-grid with the given NAME.
 
 It is assumed that the patch-grid was registered using
-'buffer-ribbon/register-patch-grid', which assigns
+`buffer-ribbon/register-patch-grid', which assigns
 the NAME to the windows of the patch-grid."
   (gethash name buffer-ribbon/global-patch-grid-hash))
 
@@ -320,7 +319,7 @@ the NAME to the windows of the patch-grid."
 This uses the name of the patch grid stored in the window parameters
 of WINDOW.
 It is assumed that the patch-grid was registered using
-'buffer-ribbon/register-patch-grid'."
+`buffer-ribbon/register-patch-grid'."
   (let ((patch-grid-name (buffer-ribbon/window-patch-grid-name window)))
     (buffer-ribbon/patch-grid patch-grid-name)))
 
@@ -338,7 +337,7 @@ BODY is called if it is, and throws warning if not."
 (defun buffer-ribbon/current-patch-grid ()
   "Get the current patch grid associated with the selected window.
 
-This is a convenience wrapper around 'buffer-ribbon/window-patch-grid'."
+This is a convenience wrapper around `buffer-ribbon/window-patch-grid'."
   (buffer-ribbon/window-patch-grid (selected-window)))
 
 (defun buffer-ribbon/next-unique-key (hash key &optional number)
@@ -347,8 +346,8 @@ This is a convenience wrapper around 'buffer-ribbon/window-patch-grid'."
 KEY must be a string, and is used as the key prefix.
 NUMBER is appended to the KEY.
 
-For example, if KEY is 'my-key, then the results inserted into a hash
-table would be 'my-key, 'my-key<2>, 'my-key<3>, etc."
+For example, if KEY is `my-key', then the results inserted into a hash
+table would be `my-key', `my-key<2>', `my-key<3>', etc."
   (let ((key-candidate (intern (if number (format "%s<%d>" key number) key))))
     (if (not (gethash key-candidate hash))
         key-candidate
@@ -360,13 +359,13 @@ table would be 'my-key, 'my-key<2>, 'my-key<3>, etc."
 (defun buffer-ribbon/next-patch-grid-name ()
   "The next unique key-name for the global patch grid hash table.
 
-Typically, 'patch-grid, 'patch-grid<2>, 'patch-grid<3>, etc."
+Typically, `patch-grid', `patch-grid<2>', `patch-grid<3>', etc."
   (buffer-ribbon/next-unique-key
    buffer-ribbon/global-patch-grid-hash
    "patch-grid"))
 
 (defun buffer-ribbon/register-patch-grid (patch-grid)
-  "Update 'buffer-ribbon/global-patch-grid-hash' with the PATCH-GRID.
+  "Update `buffer-ribbon/global-patch-grid-hash' with the PATCH-GRID.
 
 Also update the window parameters of the windows in the PATCH-GRID
 with the name generated for the patch grid."
@@ -377,11 +376,11 @@ with the name generated for the patch grid."
               (buffer-ribbon/set-window-patch-grid-name window name))
             windows)))
 
-(defun buffer-ribbon/patch-grid-width (&optional patch-grid)
+(defun buffer-ribbon/patch-grid-width (&optional _patch-grid)
   "Number of columns the PATCH-GRID has."
   3)
 
-(defun buffer-ribbon/patch-grid-height (&optional patch-grid)
+(defun buffer-ribbon/patch-grid-height (&optional _patch-grid)
   "Number of rows the PATCH-GRID has."
   2)
 
@@ -394,10 +393,10 @@ with the name generated for the patch grid."
   "Return list of whether the PATCH-GRID windows are live.
 
 e.g. If all of the windows in a 3x2 patch grid are live, the result
-will be '(t t t t t t). If only the middle-top on is live, then the
-result will be '(nil nil t nil nil nil).
+will be `(t t t t t t)'. If only the middle-top on is live, then the
+result will be `(nil nil t nil nil nil)'.
 
-If PATCH-GRID is nil, then 'buffer-ribbon/patch-grid-windows'
+If PATCH-GRID is nil, then `buffer-ribbon/patch-grid-windows'
 is used."
   (let* ((patch-grid (or patch-grid (buffer-ribbon/current-patch-grid)))
          (windows (buffer-ribbon/patch-grid-windows patch-grid)))
@@ -439,8 +438,8 @@ grid wasn't)."
 (defun buffer-ribbon/push-buffer-ribbon-to-patch-grid (patch-grid)
   "Set the buffers in windows of PATCH-GRID from the view of its buffer-ribbon.
 
-The buffers from buffer-ribbon are taken acording to
-'buffer-ribbon/buffers-for-patch-grid'."
+The buffers from buffer-ribbon are taken according to
+`buffer-ribbon/buffer-ribbon-buffers-for-patch-grid'."
   (let* ((buffer-ribbon (buffer-ribbon/patch-grid-buffer-ribbon patch-grid))
          (new-buffers (buffer-ribbon/buffer-ribbon-buffers-for-patch-grid
                        buffer-ribbon
@@ -458,14 +457,14 @@ The buffers from buffer-ribbon are taken acording to
   "Get buffers from the windows in the current frame.
 
 The buffers are sorted in the same order as
-'buffer-ribbon/list-of-windows-in-ribbon-order'."
+`buffer-ribbon/list-of-windows-in-ribbon-order'."
   (let ((wins (buffer-ribbon/list-of-windows-in-ribbon-order)))
     (mapcar #'window-buffer wins)))
 
 (defun buffer-ribbon/patch-grid-buffers (&optional patch-grid)
   "Get the buffers of the windows of the PATCH-GRID.
 
-If PATCH-GRID is nil then 'buffer-ribbon/current-patch-grid'
+If PATCH-GRID is nil then `buffer-ribbon/current-patch-grid'
 is used."
   (let* ((patch-grid (or patch-grid (buffer-ribbon/current-patch-grid)))
          (windows (buffer-ribbon/patch-grid-windows patch-grid)))
@@ -477,7 +476,7 @@ is used."
 Replace the part of the buffer-ribbon which is visible on
 the patch-grid with the buffers in the patch-grid.
 
-If PATCH-GRID is nil, then 'buffer-ribbon/current-patch-grid' is used."
+If PATCH-GRID is nil, then `buffer-ribbon/current-patch-grid' is used."
   (let* ((patch-grid (or patch-grid (buffer-ribbon/current-patch-grid)))
          (buffers (buffer-ribbon/patch-grid-buffers patch-grid))
          (column (buffer-ribbon/patch-grid-column patch-grid))
@@ -522,7 +521,7 @@ Assumes that PATCH-GRID is within the current frame."
 (defun buffer-ribbon/init-patch-grid-using-selected-window (&optional window)
   "Construct a patch-grid using the selected WINDOW.
 
-WINDOW defaults to 'selected-window' if nil."
+WINDOW defaults to `selected-window' if nil."
   (interactive)
   (let* ((window (or window (selected-window)))
          (buffer-ribbon (buffer-ribbon/make-buffer-ribbon))
@@ -572,7 +571,7 @@ will come into view."
 
 ;;;###autoload
 (defalias
-  #'buffer-ribbon/scroll-patch-grid-right
+  'buffer-ribbon/scroll-patch-grid-right
   #'buffer-ribbon/scroll-buffer-ribbon-left
   "Move the patch grid right along the ribbon.
 
@@ -593,7 +592,7 @@ will come into view."
 
 ;;;###autoload
 (defalias
-  #'buffer-ribbon/scroll-patch-grid-left
+  'buffer-ribbon/scroll-patch-grid-left
   #'buffer-ribbon/scroll-buffer-ribbon-right
   "Move the patch grid left along the buffer ribbon.
 
@@ -602,13 +601,13 @@ will come into view.")
 
 ;;;###autoload
 (defun buffer-ribbon/zoom-selected-window ()
-  "'Zoom' into the selected window.
+  "`Zoom' into the selected window.
 
 This makes the selected window the only window in the frame.
 The window configuration is saved in a window parameter.
 
 To zoom back out to the window configuration when this command
-was called, call 'buffer-ribbon/unzoom'."
+was called, call `buffer-ribbon/unzoom'."
   (interactive)
   (buffer-ribbon/check-window-is-patch-grid-tile (selected-window)
     (when (not (frame-parameter nil 'buffer-ribbon-window-config))
@@ -620,10 +619,10 @@ was called, call 'buffer-ribbon/unzoom'."
 
 ;;;###autoload
 (defun buffer-ribbon/unzoom ()
-  "'Zoom' out back to the patch-grid view.
+  "`Zoom' out back to the patch-grid view.
 
 Restore the window configuration to what it was when
-'buffer-ribbon/zoom-selected-window' was called."
+`buffer-ribbon/zoom-selected-window' was called."
   (interactive)
   (buffer-ribbon/check-window-is-patch-grid-tile (selected-window)
     (let ((window-config (frame-parameter nil 'buffer-ribbon-window-config)))
@@ -641,7 +640,6 @@ column 0 is the left, column 1 is the column to the right of that."
     (buffer-ribbon/check-window-is-patch-grid-tile window
       (let* ((patch-grid (buffer-ribbon/current-patch-grid))
              (height (buffer-ribbon/patch-grid-height patch-grid))
-             (windows (buffer-ribbon/patch-grid-windows patch-grid))
              (window-position (+ (* col height) row))
              (target-window
               (get-window-with-predicate

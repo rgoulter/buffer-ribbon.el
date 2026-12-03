@@ -1,4 +1,4 @@
-;;; test-helper.el --- Helpers for buffer-ribbon-test.el
+;;; test-helper.el --- Helpers for buffer-ribbon-test.el  -*- lexical-binding:t -*-
 
 ;;; Commentary:
 
