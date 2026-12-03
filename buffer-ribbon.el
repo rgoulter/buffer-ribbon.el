@@ -4,7 +4,7 @@
 ;; URL: https://github.com/rgoulter/buffer-ribbon.el
 ;; Keywords: convenience
 ;; Version: 0.1-git
-;; Package-Requires: ((dash "2.13.0") (emacs "24.4"))
+;; Package-Requires: ((dash "2.13.0") (emacs "29.1"))
 
 ;;; Commentary:
 
@@ -241,7 +241,7 @@ WINDOWS are updated with `buffer-ribbon/set-patch-grid-window-parameters'."
        (listp (cadddr o))))
 
 (defun buffer-ribbon/patch-grid-buffer-ribbon (patch-grid)
-  "Get the buffer-ribbon of PATCH-GRID to NEW-BUFFER-RIBBON."
+  "Get the buffer-ribbon of PATCH-GRID."
   (if (buffer-ribbon/patch-grid-p patch-grid)
       (cadr patch-grid)
     (signal
@@ -393,7 +393,7 @@ with the name generated for the patch grid."
   "Return list of whether the PATCH-GRID windows are live.
 
 e.g. If all of the windows in a 3x2 patch grid are live, the result
-will be `(t t t t t t)'. If only the middle-top on is live, then the
+will be `(t t t t t t)'. If only the middle-top one is live, then the
 result will be `(nil nil t nil nil nil)'.
 
 If PATCH-GRID is nil, then `buffer-ribbon/patch-grid-windows'
