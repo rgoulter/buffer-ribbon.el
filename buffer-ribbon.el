@@ -84,8 +84,10 @@ COLUMN-HEIGHT (option) defaults to 2."
        (integerp (caddr o))))
 
 (defun buffer-ribbon/buffer-ribbon-buffers (&optional ribbon)
-  "Get the buffers of the buffer-ribbon RIBBON."
-  (let ((ribbon (buffer-ribbon/current-buffer-ribbon)))
+  "Get the buffers of the buffer-ribbon RIBBON.
+
+RIBBON defaults to the current patch grid's ribbon when nil."
+  (let ((ribbon (or ribbon (buffer-ribbon/current-buffer-ribbon))))
     (if (buffer-ribbon/buffer-ribbon-p ribbon)
         (cadr ribbon)
       (signal

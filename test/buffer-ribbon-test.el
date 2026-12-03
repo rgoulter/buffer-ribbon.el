@@ -208,6 +208,23 @@ zoomed in should have no effect."
                 (buffer-ribbon/patch-grid-buffer-ribbon patch-grid)))
     (should (= 0 (buffer-ribbon/patch-grid-column patch-grid)))))
 
+(ert-deftest buffer-ribbon/test-buffer-ribbon-buffers-uses-ribbon-argument ()
+  "Test that an explicit RIBBON wins over the current grid's ribbon."
+  ;; ASSEMBLE: two grids with distinct ribbons, as plain lists.
+  (let* ((ribbon-a (buffer-ribbon/make-buffer-ribbon
+                    (list (get-buffer-create "ribbon-a"))))
+         (ribbon-b (buffer-ribbon/make-buffer-ribbon
+                    (list (get-buffer-create "ribbon-b"))))
+         (grid-a (list 'patch-grid ribbon-a 0 nil))
+         (grid-b (list 'patch-grid ribbon-b 0 nil)))
+    ;; ASSERT: each grid's ribbon yields its own buffers.
+    (should (equal (list (get-buffer "ribbon-a"))
+                   (buffer-ribbon/buffer-ribbon-buffers
+                    (buffer-ribbon/patch-grid-buffer-ribbon grid-a))))
+    (should (equal (list (get-buffer "ribbon-b"))
+                   (buffer-ribbon/buffer-ribbon-buffers
+                    (buffer-ribbon/patch-grid-buffer-ribbon grid-b))))))
+
 (provide 'buffer-ribbon-tests)
 
 ;;; buffer-ribbon-test.el ends here
