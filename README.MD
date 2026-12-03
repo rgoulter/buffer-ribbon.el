@@ -48,7 +48,7 @@ _scroll and then zoom into one of the tiles._
 
 - `buffer-ribbon/init-patch-grid-using-selected-window`:
   sets up a patch grid using the currently selected window.
-  - `buffer-ribbon/init-patch-grid-using-selected-window`:
+  - `buffer-ribbon/init-patch-grid-using-new-frame`:
     opens a new frame and uses that for the patch grid.
 
 - `buffer-ribbon/scroll-patch-grid-left` / `buffer-ribbon/scroll-buffer-ribbon-right`:
@@ -62,7 +62,7 @@ _scroll and then zoom into one of the tiles._
   the whole frame.
   - `buffer-ribbon/unzoom`: zooms out so that
     the window configuration is as it was before
-    zooming int.
+    zooming in.
 
 ## Sample Hydra
 
@@ -139,7 +139,7 @@ which outlines guiding principles for navigation efficiency:
   it's useful to be able to zoom into the patch
   (and zoom back out to the patch grid).
 - Cleanup Principle: make it easy to retain relevant 'patches'
-  of code, and easy to get rid of irrelavent 'patches'.
+  of code, and easy to get rid of irrelevant 'patches'.
   - Not particularly addressed in buffer-ribbon.el
 - Heterogeneity Principle: Patch grid tiles can show things
     other than code.
