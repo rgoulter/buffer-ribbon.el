@@ -23,19 +23,8 @@ jobs:
         with:
           version: ${{ matrix.emacs-version }}
 
-      - name: Install dash
-        run: |
-          emacs -batch --eval "(progn (require 'package) (add-to-list 'package-archives '(\"melpa\" . \"https://melpa.org/packages/\") t) (package-initialize) (package-refresh-contents) (package-install 'dash))"
-
       - name: Run tests
-        run: |
-          emacs -batch \
-            -l ert \
-            --eval "(progn (require 'package) (package-initialize))" \
-            -l buffer-ribbon.el \
-            -l test/test-helper.el \
-            -l test/buffer-ribbon-test.el \
-            -f ert-run-tests-batch-and-exit
+        run: ./run-tests.sh
 
       - name: Byte-compile
         run: |
